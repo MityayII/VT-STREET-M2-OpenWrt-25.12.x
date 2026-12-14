@@ -8,6 +8,7 @@
 ### 🔌 Драйверы (Kernel Modules)
 * `kmod-nf-tproxy`, `kmod-nft-tproxy` (для прокси/маршрутизации трафика).
 * `kmod-nf-conntrack-netlink` (Netlink-интерфейс для мониторинга и управления таблицей сетевых соединений `conntrack`).
+ * `kmod-zram`, `kmod-lib-lz4` (поддержка сжатого swap-раздела) (96Мб)
 * **Исключены:** `uboot-envtools`, `wpad-basic-mbedtls`, `hostapd-common` (Wi-Fi стек отсутствует).
 
 ### 📦 Предустановленный софт
