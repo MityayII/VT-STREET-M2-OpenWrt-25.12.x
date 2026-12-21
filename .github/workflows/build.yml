@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 300
 
     env:
-      OPENWRT_TAG: v25.12.6
+      OPENWRT_TAG: v25.12.7
 
     steps:
       - name: Checkout Repository
