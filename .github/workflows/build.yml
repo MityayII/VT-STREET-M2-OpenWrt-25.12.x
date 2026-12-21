@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 300
 
     env:
-      OPENWRT_TAG: v25.12.6
+      OPENWRT_TAG: v25.12.7
 
     steps:
       - name: Checkout Repository
@@ -125,17 +125,18 @@ jobs:
           # 50. Выдаем права на запуск нативным файлам в сборочном дереве
           chmod +x openwrt/package/base-files/files/etc/uci-defaults/* 2>/dev/null || true
 
-          # 60. Загружаем базовую конфигурацию и включаем пакет vtmodem
-          cp config/seed.config openwrt/.config
-          cd openwrt
-                   
-              
+          # 60. Загружаем базовую конфигурацию (до cd!)
+          cp "$REPO_DIR/config/seed.config" "$OPENWRT_DIR/.config"
+          cd "$OPENWRT_DIR"
+          
           make defconfig
 
-      
+          # 61. ФИКС: Чистая пересборка для корректного world
+          make package/base-files/clean
+          make package/kernel/linux/clean
+
+          # 62. Очистка vtmodem (если нужно)
           make package/vtmodem/clean          
-             
-          
 
       - name: Build OpenWrt Firmware
         run: |

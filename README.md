@@ -3,11 +3,12 @@
 <img src="vt-street-m2.png" align="right" width="200" />
 
 ### 💾 Базовая система
-* **OpenWrt 25.12.6** (ядро Linux 6.12.x, архитектура MIPS).
+* **OpenWrt 25.12.7** (ядро Linux 6.12.x, архитектура MIPS).
 * **Веб-интерфейс:** LuCI с русской локализацией и темой **Footstrap** (быстрая, с поддержкой мобильных устройств).
 ### 🔌 Драйверы (Kernel Modules)
 * `kmod-nf-tproxy`, `kmod-nft-tproxy` (для прокси/маршрутизации трафика).
 * `kmod-nf-conntrack-netlink` (Netlink-интерфейс для мониторинга и управления таблицей сетевых соединений `conntrack`).
+ * `kmod-zram`, `kmod-lib-lz4` (поддержка сжатого swap-раздела) (96Мб)
 * **Исключены:** `uboot-envtools`, `wpad-basic-mbedtls`, `hostapd-common` (Wi-Fi стек отсутствует).
 
 ### 📦 Предустановленный софт
