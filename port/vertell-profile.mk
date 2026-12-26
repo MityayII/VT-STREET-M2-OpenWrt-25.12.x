@@ -6,6 +6,7 @@ define Device/vertell_vt-mt7621d
   KERNEL_SIZE := 4096k
   UBINIZE_OPTS := -E 5
   IMAGE/sysupgrade.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-ubi | check-size $$(IMAGE_SIZE)
+  SUPPORTED_DEVICES += vertell,vt-mt7621d
   DEVICE_PACKAGES := -uboot-envtools -wpad-basic-mbedtls -hostapd-common \
 	kmod-usb3
 endef
